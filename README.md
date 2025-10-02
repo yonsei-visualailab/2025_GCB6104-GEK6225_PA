@@ -8,4 +8,4 @@ GIST computer vision programming assignments
 ## PA2: Structure from Motion
 - Due: 
 
-TA: Dongmin Shin (newdm2000@gm.gist.ac.kr)
+TA: Dongmin Shin (newdm2000@yonsei.ac.kr)
