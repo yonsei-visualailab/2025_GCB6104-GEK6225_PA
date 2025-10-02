@@ -13,7 +13,7 @@ def shift_right_image(right, d):
     shifted[:, d:] = right[:, :w-d]
     return shifted
 
-def build_cost_volume(left, right, max_disp=64, metric="SAD"):
+def build_cost_volume(left, right, max_disp=64):
     left_f  = left.astype(np.float32)
     right_f = right.astype(np.float32)
     h, w = left.shape
@@ -122,7 +122,7 @@ def stereo_match(left_path, right_path,
     left  = load_gray(left_path)
     right = load_gray(right_path)
 
-    cost_vol = build_cost_volume(left, right, max_disp=max_disp, metric=metric)
+    cost_vol = build_cost_volume(left, right, max_disp=max_disp)
 
     #TODO6: Joint Bilateral Filter (채우지 않아도 코드는 실행 가능)
 
@@ -131,12 +131,12 @@ def stereo_match(left_path, right_path,
 
     disp = select_disparity(agg_cost_vol)
 
-    disp_wmf = weighted_median_disparity_numpy(disp, left, win_radius=3, sigma_s=3.0, sigma_r=0.08)
-
+    
     #TODO7: Weighted Median Filter (채우지 않아도 코드는 실행 가능)
+    #disp = weighted_median_disparity_numpy(disp, left, win_radius=3, sigma_s=3.0, sigma_r=0.08)
 
 
-    disp_vis = cv2.normalize(disp_wmf, None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
+    disp_vis = cv2.normalize(disp, None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
     return disp, disp_vis
 
 if __name__ == "__main__":
